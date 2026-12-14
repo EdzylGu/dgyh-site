@@ -30,4 +30,4 @@ The build fails if any language is missing a key. Every new `data-i18n` key need
 
 ## Ad redirects (/go/…)
 
-`dgyh.tw/go/<slug>` is a 302 from a Cloudflare Worker, not from GitHub Pages. The whitelist is `LINKS` in `workers/go/worker.js`; deploy it with `npx wrangler deploy` from `workers/go/`. Pushing to GitHub does not deploy the Worker.
+`dgyh.tw/go/<slug>` is served by a Cloudflare Worker, not by GitHub Pages. Whitelisted slugs get a 200 FansMask landing page whose button links to the App Store. Never auto-redirect them: Meta rejects traffic ads that land on apps.apple.com. Unknown slugs 302 to `/#fansmask`. The share image is `assets/og-fansmask.jpg`. The whitelist is `LINKS` in `workers/go/worker.js`; deploy it with `npx wrangler deploy` from `workers/go/`. Pushing to GitHub does not deploy the Worker.

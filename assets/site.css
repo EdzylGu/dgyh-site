@@ -144,9 +144,9 @@ html:not(.js) .ln>span{transform:none}
 .lang-btn svg{width:15px;height:15px}
 .lang-list{position:absolute;right:0;top:calc(100% + 8px);min-width:160px;background:var(--paper);box-shadow:0 0 0 1px var(--ink),0 18px 40px -18px rgba(0,0,0,.35);padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
 .lang.open .lang-list{opacity:1;visibility:visible;transform:none}
-.lang-list li{padding:10px 12px;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:system-ui,-apple-system,"PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Thonburi",sans-serif}
-.lang-list li:hover,.lang-list li:focus{background:var(--paper-2);outline:0}
-.lang-list li[aria-selected=true]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.lang-list a{padding:10px 12px;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:system-ui,-apple-system,"PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Thonburi",sans-serif}
+.lang-list a:hover,.lang-list a:focus-visible{background:var(--paper-2);outline:0}
+.lang-list a[aria-current=true]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--signal)}
 .burger{display:none;width:40px;height:40px;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
 .burger span:first-child,.burger span:first-child::before{display:block;width:16px;height:1.5px;background:var(--ink);position:relative;transition:transform .3s var(--ease)}
 .burger span:first-child::before{content:"";position:absolute;top:5px}

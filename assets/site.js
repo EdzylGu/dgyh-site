@@ -18,23 +18,11 @@ const onceIO = (els, fn, opts = { threshold: 0.18, rootMargin: '0px 0px -6% 0px'
   els.forEach(el => io.observe(el));
 };
 
-/* ---------------- i18n runtime ---------------- */
-const DICT = window.DGYH_I18N || {};
-const LANGS = ['zh-Hant', 'zh-Hans', 'en', 'ja', 'ko', 'th'];
-const HTML_LANG = { 'zh-Hant': 'zh-Hant-TW', 'zh-Hans': 'zh-Hans', en: 'en', ja: 'ja', ko: 'ko', th: 'th' };
-const FONTS = {
-  'zh-Hans': 'Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500',
-  ja: 'Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500',
-  ko: 'Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500',
-  th: 'Noto+Sans+Thai:wght@400;500;700&family=Noto+Serif+Thai:wght@500',
-};
-const base = { _label: '繁中', _title: document.title, _desc: ($('meta[name=description]') || {}).content || '' };
-let cur = 'zh-Hant';
-const t = k => {
-  if (cur !== 'zh-Hant') { const d = DICT[cur]; if (d && d[k] !== undefined) return d[k]; }
-  return base[k] !== undefined ? base[k] : '';
-};
-
+/* ---------------- i18n ----------------
+   每種語言都是 build 產生的獨立靜態頁（/、/zh-hans/、/en/ …），
+   這裡只負責：記住選擇、翻滾按鈕文字、標題逐行動畫。 */
+const base = {};
+const t = k => (base[k] !== undefined ? base[k] : '');
 const setRoll = (el, text) => {
   const e = esc(text);
   el.innerHTML = `<i>${e}</i><i aria-hidden="true">${e}</i>`;
@@ -43,100 +31,38 @@ const renderSplit = el => {
   const lines = t(el.dataset.key).split(/<br\s*\/?>/i);
   el.innerHTML = lines.map((l, i) => `<span class="ln"><span style="--i:${i}">${l}</span></span>`).join('');
 };
-
-// capture zh-Hant from the DOM
-$$('[data-i18n]').forEach(el => { base[el.dataset.i18n] = el.textContent; });
 $$('[data-i18n-html]').forEach(el => { base[el.dataset.i18nHtml] = el.innerHTML.trim(); });
-$$('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(',').forEach(p => {
-  const [attr, key] = p.split(':'); base[key] = el.getAttribute(attr) || '';
-}));
-// split headings remember their key
 $$('[data-split]').forEach(el => {
   const src = $('[data-i18n-html]', el);
-  if (src) el.dataset.key = src.dataset.i18nHtml;
+  if (src) { el.dataset.key = src.dataset.i18nHtml; renderSplit(el); }
 });
-// buttons without an icon get symmetric padding
+$$('.roll').forEach(el => { if (!$('i', el)) setRoll(el, el.textContent); });
 $$('.btn').forEach(b => { if (!$('.btn-ico', b)) b.classList.add('no-ico'); });
-
-const loadedFonts = new Set();
-const loadFont = lang => {
-  if (!FONTS[lang] || loadedFonts.has(lang)) return;
-  loadedFonts.add(lang);
-  const l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = `https://fonts.googleapis.com/css2?family=${FONTS[lang]}&display=swap`;
-  document.head.appendChild(l);
-};
-
-const applyLang = (lang, first) => {
-  cur = LANGS.includes(lang) ? lang : 'zh-Hant';
-  loadFont(cur);
-  document.documentElement.lang = HTML_LANG[cur];
-  document.title = t('_title');
-  const md = $('meta[name=description]'); if (md) md.content = t('_desc');
-
-  $$('[data-i18n]').forEach(el => {
-    const v = t(el.dataset.i18n);
-    if (el.classList.contains('roll')) setRoll(el, v); else el.textContent = v;
-  });
-  $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-  $$('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(',').forEach(p => {
-    const [attr, key] = p.split(':'); el.setAttribute(attr, t(key));
-  }));
-  $$('[data-split]').forEach(el => { if (el.dataset.key) renderSplit(el); });
-  $$('.roll:not([data-i18n])').forEach(el => { if (!$('i', el)) setRoll(el, el.textContent); });
-
-  const lc = $('.lang-cur'); if (lc) lc.textContent = t('_label');
-  $$('.lang-list li').forEach(li => li.setAttribute('aria-selected', li.dataset.lang === cur ? 'true' : 'false'));
-  if (!first) document.dispatchEvent(new CustomEvent('langchange'));
-};
-
-const detect = () => {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q && LANGS.includes(q)) return q;
-  try { const s = localStorage.getItem('dgyh-lang'); if (s && LANGS.includes(s)) return s; } catch (e) {}
-  for (const n of (navigator.languages || [navigator.language || 'en'])) {
-    const l = n.toLowerCase();
-    if (l.startsWith('zh')) return /hans|cn|sg|my/.test(l) ? 'zh-Hans' : 'zh-Hant';
-    if (l.startsWith('ja')) return 'ja';
-    if (l.startsWith('ko')) return 'ko';
-    if (l.startsWith('th')) return 'th';
-    if (l.startsWith('en')) return 'en';
-  }
-  return 'en';
-};
-applyLang(detect(), true);
 
 /* language menu */
 const lang = $('.lang'), langBtn = $('.lang-btn');
 if (lang && langBtn) {
+  const items = $$('.lang-list a');
   const close = () => { lang.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); };
   langBtn.addEventListener('click', e => {
     e.stopPropagation();
     const open = !lang.classList.contains('open');
     lang.classList.toggle('open', open);
     langBtn.setAttribute('aria-expanded', open);
-    if (open) { const s = $('.lang-list li[aria-selected=true]') || $('.lang-list li'); s && s.focus(); }
+    if (open) { const s = $('.lang-list a[aria-current]') || items[0]; s && s.focus(); }
   });
-  $$('.lang-list li').forEach(li => {
-    li.tabIndex = 0;
-    const pick = () => {
-      const l = li.dataset.lang;
-      try { localStorage.setItem('dgyh-lang', l); } catch (e) {}
-      const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
-      applyLang(l);
-      $$('[data-split]').forEach(el => el.classList.add('in'));
-      close(); langBtn.focus();
-    };
-    li.addEventListener('click', pick);
-    li.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
-      if (e.key === 'ArrowDown') { e.preventDefault(); (li.nextElementSibling || li).focus(); }
-      if (e.key === 'ArrowUp') { e.preventDefault(); (li.previousElementSibling || li).focus(); }
+  items.forEach((a, i) => {
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('dgyh-lang', a.dataset.lang); } catch (e) {}
+      if (location.hash) a.href = a.getAttribute('href') + location.hash;
+    });
+    a.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || a).focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (items[i - 1] || a).focus(); }
     });
   });
   document.addEventListener('click', e => { if (!lang.contains(e.target)) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lang.classList.contains('open')) { close(); langBtn.focus(); } });
 }
 
 /* ---------------- nav ---------------- */

@@ -1,0 +1,29 @@
+# dgyh.tw
+
+Static site for 登高一呼有限公司, served by GitHub Pages from `main` (custom domain dgyh.tw).
+
+## Editing content — read this first
+
+The pages are **generated**. Do not edit these by hand; your changes will be overwritten:
+
+- `index.html`, `zh-hans/`, `en/`, `ja/`, `ko/`, `th/`
+- `sitemap.xml`, `robots.txt`
+
+Edit the sources instead:
+
+- `src/index.html`: page structure and the 繁體中文 copy (the source of truth).
+- `src/i18n.js`: the other five languages, keyed by `data-i18n`, `data-i18n-html` and `data-i18n-attr` in the HTML. `_title` and `_desc` set each page's `<title>` and meta description; the `zh-Hant` entry holds only those.
+- `assets/`: CSS, JS and images. These are shared by every language.
+
+Then rebuild and commit the generated files with the sources:
+
+```sh
+node tools/build.mjs
+```
+
+The build fails if any language is missing a key. Every new `data-i18n` key needs a translation in all five languages in `src/i18n.js`.
+
+## Rules
+
+- Use 「同學」, never 同志/gay/LGBT wording.
+- Contact inboxes: studio@tewkr.com (website and app projects), partner@tewkr.com (partnerships and press), support@tewkr.com (product support).

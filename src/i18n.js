@@ -1,14 +1,22 @@
 /* =========================================================
    登高一呼 DGYH — translations
-   繁體中文是 HTML 本身的內容（預設），這裡放其他五種語言。
+   繁體中文是 src/index.html 本身的內容；這裡放其他五種語言。
+   改完執行 node tools/build.mjs，會重新產生 / 與 /zh-hans/ /en/ /ja/ /ko/ /th/。
    key 對應 HTML 裡的 data-i18n / data-i18n-html / data-i18n-attr。
    ========================================================= */
 window.DGYH_I18N = {
 
+/* ------------------------------ 繁體中文（頁面原稿；這裡只放 head 用的文字） ------------------------------ */
+'zh-Hant': {
+  _label: "繁中",
+  _title: "登高一呼有限公司｜Tewkr 推課・FansMask・WOM｜網站與 App 設計開發",
+  _desc: "登高一呼是台北的數位產品團隊，打造 Tewkr 推課、FansMask 與 WOM，從產品設計、網站與 App 開發、AI 應用到上架營運都能為你服務。",
+},
+
 /* ------------------------------ 简体中文 ------------------------------ */
 'zh-Hans': {
   _label: '简中',
-  _title: '登高一呼有限公司｜Tewkr 推课・FansMask・WOM',
+  _title: "登高一呼有限公司｜Tewkr 推课・FansMask・WOM｜网站与 App 设计开发",
   _desc: '登高一呼是台北的数字产品团队，打造 Tewkr 推课、FansMask 与 WOM，从产品设计、网站与 App 开发、AI 应用到上架运营都能为你服务。',
   'skip': '跳到主要内容',
   'nav.label': '主要菜单',
@@ -153,7 +161,7 @@ window.DGYH_I18N = {
 /* ------------------------------ English ------------------------------ */
 'en': {
   _label: 'EN',
-  _title: 'DENG GAO YI HU LIMITED | Tewkr · FansMask · WOM',
+  _title: "Deng Gao Yi Hu | Tewkr, FansMask, WOM | Website & App Development, Taipei",
   _desc: 'Deng Gao Yi Hu is a digital product team in Taipei behind Tewkr, FansMask and WOM. From product design, web and app development and AI to launch and operations, we can do it all for you.',
   'skip': 'Skip to content',
   'nav.label': 'Main menu',
@@ -298,7 +306,7 @@ window.DGYH_I18N = {
 /* ------------------------------ 日本語 ------------------------------ */
 'ja': {
   _label: '日本語',
-  _title: '登高一呼有限公司｜Tewkr・FansMask・WOM',
+  _title: "登高一呼（Deng Gao Yi Hu）｜Tewkr・FansMask・WOM｜Web・アプリ制作",
   _desc: '登高一呼は台北のデジタルプロダクトチームです。Tewkr、FansMask、WOM を手がけ、プロダクト設計から Web・アプリ開発、AI 活用、リリース後の運営までお任せいただけます。',
   'skip': '本文へスキップ',
   'nav.label': 'メインメニュー',
@@ -443,7 +451,7 @@ window.DGYH_I18N = {
 /* ------------------------------ 한국어 ------------------------------ */
 'ko': {
   _label: '한국어',
-  _title: '덩가오이후 유한회사 | Tewkr · FansMask · WOM',
+  _title: "登高一呼 (Deng Gao Yi Hu)｜Tewkr・FansMask・WOM｜웹·앱 제작",
   _desc: '덩가오이후(登高一呼)는 타이베이의 디지털 제품 팀으로 Tewkr, FansMask, WOM을 만듭니다. 제품 기획부터 웹·앱 개발, AI 활용, 출시와 운영까지 모두 맡겨 주세요.',
   'skip': '본문으로 건너뛰기',
   'nav.label': '메인 메뉴',
@@ -588,7 +596,7 @@ window.DGYH_I18N = {
 /* ------------------------------ ไทย ------------------------------ */
 'th': {
   _label: 'ไทย',
-  _title: 'DENG GAO YI HU LIMITED | Tewkr · FansMask · WOM',
+  _title: "登高一呼 (Deng Gao Yi Hu) | Tewkr · FansMask · WOM | รับทำเว็บไซต์และแอป",
   _desc: 'Deng Gao Yi Hu คือทีมผลิตภัณฑ์ดิจิทัลในไทเป ผู้สร้าง Tewkr, FansMask และ WOM ตั้งแต่ออกแบบผลิตภัณฑ์ พัฒนาเว็บและแอป ใช้ AI ไปจนถึงเปิดตัวและดูแล เราให้บริการได้ครบ',
   'skip': 'ข้ามไปยังเนื้อหา',
   'nav.label': 'เมนูหลัก',

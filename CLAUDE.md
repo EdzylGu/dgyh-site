@@ -27,3 +27,7 @@ The build fails if any language is missing a key. Every new `data-i18n` key need
 
 - Use 「同學」, never 同志/gay/LGBT wording.
 - Contact inboxes: studio@tewkr.com (website and app projects), partner@tewkr.com (partnerships and press), support@tewkr.com (product support).
+
+## Ad redirects (/go/…)
+
+`dgyh.tw/go/<slug>` is a 302 from a Cloudflare Worker, not from GitHub Pages. The whitelist is `LINKS` in `workers/go/worker.js`; deploy it with `npx wrangler deploy` from `workers/go/`. Pushing to GitHub does not deploy the Worker.

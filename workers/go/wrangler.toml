@@ -1,0 +1,10 @@
+name = "dgyh-go"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Only /go paths run the Worker; every other page is served by GitHub Pages as before.
+routes = [
+  { pattern = "dgyh.tw/go/*", zone_name = "dgyh.tw" },
+  { pattern = "dgyh.tw/go", zone_name = "dgyh.tw" },
+  { pattern = "www.dgyh.tw/go/*", zone_name = "dgyh.tw" },
+]

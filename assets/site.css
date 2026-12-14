@@ -476,3 +476,4 @@ html:not(.js) .ln>span{transform:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
+.f-info dd a{border-bottom:1px solid rgba(242,240,234,.3);transition:border-color .3s}.f-info dd a:hover{border-color:var(--signal)}

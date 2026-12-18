@@ -6,6 +6,13 @@
 // Unknown slugs 302 to the FansMask section of the main site.
 //
 // To add a creative, add one line to LINKS, then run `npx wrangler deploy` here.
+//
+// Funnel counting (landing page → App Store): every page view and every tap on
+// 「前往 App Store 下載」 (POST /go/<slug>/click, sent with navigator.sendBeacon)
+// is one row in the D1 table go_events: time, slug, view/click and a browser
+// bucket worked out from the User-Agent (fb / ig / safari / other). No IP, no
+// User-Agent string, no cookies. Link-preview crawlers are not counted.
+// Numbers: ./stats.sh (see the README section in CLAUDE.md).
 
 const LINKS = {
   fb_gym:   'https://apps.apple.com/app/apple-store/id6845822093?pt=129965170&ct=fb_gym&mt=8',
@@ -23,14 +30,26 @@ const HEADERS = {
 };
 
 export default {
-  fetch(request) {
+  fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     // "/go/fb_gym" and "/go/fb_gym/" both match; the query string (?fbclid=...) is ignored.
-    const slug = pathname.replace(/^\/go\/?/, '').replace(/\/+$/, '').toLowerCase();
+    let slug = pathname.replace(/^\/go\/?/, '').replace(/\/+$/, '').toLowerCase();
+
+    // POST /go/<slug>/click: the button's beacon. Always 204, even for unknown slugs,
+    // so nothing about the whitelist leaks and the page never waits on it.
+    if (slug.endsWith('/click')) {
+      slug = slug.slice(0, -'/click'.length);
+      if (request.method === 'POST' && Object.hasOwn(LINKS, slug)) {
+        record(env, ctx, slug, 'click', request);
+      }
+      return new Response(null, { status: 204, headers: HEADERS });
+    }
 
     if (!Object.hasOwn(LINKS, slug)) {
       return new Response(null, { status: 302, headers: { ...HEADERS, Location: FALLBACK } });
     }
+
+    if (request.method === 'GET') record(env, ctx, slug, 'view', request);
 
     return new Response(page(slug, LINKS[slug]), {
       status: 200,
@@ -38,6 +57,31 @@ export default {
     });
   },
 };
+
+// Which browser, from the User-Agent only. Instagram's in-app browser is checked
+// first: its User-Agent can carry Facebook's markers too.
+function browserOf(ua) {
+  if (/Instagram/i.test(ua)) return 'ig';
+  if (/FBAN|FBAV|FB_IAB|FBIOS|\[FB/i.test(ua)) return 'fb';
+  if (/Safari/i.test(ua) && /Version\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Chromium|Android/i.test(ua)) return 'safari';
+  return 'other';
+}
+
+// Link previews (Facebook, Messenger, LINE, Slack…) fetch the page without a person behind it.
+const CRAWLER = /facebookexternalhit|facebookcatalog|meta-externalagent|bot|crawler|spider|preview|curl\/|wget|python-requests|Slackbot|Twitterbot|LinkedInBot|WhatsApp|TelegramBot|Discordbot/i;
+
+// Written after the response is sent (waitUntil): a slow or failed write never holds up
+// the page or the jump to the App Store. Without the D1 binding nothing is counted.
+function record(env, ctx, code, kind, request) {
+  const ua = request.headers.get('User-Agent') || '';
+  if (!env.DB || (kind === 'view' && CRAWLER.test(ua))) return;
+  const write = env.DB
+    .prepare('INSERT INTO go_events (ts, code, kind, browser) VALUES (?, ?, ?, ?)')
+    .bind(Date.now(), code, kind, browserOf(ua))
+    .run()
+    .catch((e) => console.error('go_events insert failed', e));
+  ctx.waitUntil(write);
+}
 
 const TITLE = 'FansMask｜一鍵自動打碼，影片不會上傳到雲端';
 const DESC = '臉跑到哪、馬賽克跟到哪。全程在手機本機處理，免登入，1 分鐘內的影片免費。';
@@ -121,6 +165,13 @@ footer a{color:#a7a397}
  FansMask 由登高一呼有限公司開發（台北）<br>
  客服：<a href="mailto:support@tewkr.com">support@tewkr.com</a>・<a href="${SITE}/">dgyh.tw</a>
 </footer>
+<script>
+// Count the tap, then let the link go to the App Store as it always has: no
+// preventDefault, no waiting. A failed or missing sendBeacon changes nothing.
+document.querySelector('.btn').addEventListener('click', function () {
+  try { navigator.sendBeacon && navigator.sendBeacon('/go/${slug}/click'); } catch (e) {}
+});
+</script>
 </body>
 </html>`;
 }

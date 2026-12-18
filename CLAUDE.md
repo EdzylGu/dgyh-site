@@ -31,3 +31,11 @@ The build fails if any language is missing a key. Every new `data-i18n` key need
 ## Ad redirects (/go/…)
 
 `dgyh.tw/go/<slug>` is served by a Cloudflare Worker, not by GitHub Pages. Whitelisted slugs get a 200 FansMask landing page whose button links to the App Store. Never auto-redirect them: Meta rejects traffic ads that land on apps.apple.com. Unknown slugs 302 to `/#fansmask`. The share image is `assets/og-fansmask.jpg`. The whitelist is `LINKS` in `workers/go/worker.js`; deploy it with `npx wrangler deploy` from `workers/go/`. Pushing to GitHub does not deploy the Worker.
+
+### Funnel counts (landing page → App Store)
+
+Each landing-page view and each tap on 「前往 App Store 下載」 (`POST /go/<slug>/click`, sent by `navigator.sendBeacon`; the link still jumps at once) is one row in the D1 database `dgyh-go`, table `go_events`: time, slug, view/click, and a browser bucket from the User-Agent (`fb`, `ig`, `safari`, `other`). No IP, no User-Agent string, no cookies; link-preview crawlers are not counted.
+
+First deploy only: `npx wrangler d1 create dgyh-go`, put the id in `wrangler.toml`, `npx wrangler d1 migrations apply dgyh-go --remote`, then `npx wrangler deploy`.
+
+Numbers (from `workers/go/`): `./stats.sh` (last 14 days per day and slug), `./stats.sh 30`, `./stats.sh 14 browser` (split by browser). Days are Taiwan time.

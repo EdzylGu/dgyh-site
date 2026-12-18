@@ -8,3 +8,12 @@ routes = [
   { pattern = "dgyh.tw/go", zone_name = "dgyh.tw" },
   { pattern = "www.dgyh.tw/go/*", zone_name = "dgyh.tw" },
 ]
+
+# Landing-page funnel counts (views and App Store button clicks), see worker.js.
+# First time only: `npx wrangler d1 create dgyh-go`, put the printed id below,
+# then `npx wrangler d1 migrations apply dgyh-go --remote` before deploying.
+[[d1_databases]]
+binding = "DB"
+database_name = "dgyh-go"
+database_id = "REPLACE_WITH_ID_FROM_d1_create"
+migrations_dir = "migrations"

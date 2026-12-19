@@ -10,10 +10,10 @@ routes = [
 ]
 
 # Landing-page funnel counts (views and App Store button clicks), see worker.js.
-# First time only: `npx wrangler d1 create dgyh-go`, put the printed id below,
-# then `npx wrangler d1 migrations apply dgyh-go --remote` before deploying.
+# Created 2026-12-19 (`npx wrangler d1 create dgyh-go`); schema changes go in migrations/
+# and are applied with `npx wrangler d1 migrations apply dgyh-go --remote` before deploying.
 [[d1_databases]]
 binding = "DB"
 database_name = "dgyh-go"
-database_id = "REPLACE_WITH_ID_FROM_d1_create"
+database_id = "4402a403-5cc7-4476-be8c-5c18e1ef1123"
 migrations_dir = "migrations"

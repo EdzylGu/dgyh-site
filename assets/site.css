@@ -565,3 +565,39 @@ html:not(.js) .ln>span{transform:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
 .f-info dd a{border-bottom:1px solid rgba(242,240,234,.3);transition:border-color .3s}.f-info dd a:hover{border-color:var(--signal)}
+
+/* ---------- FansMask 產品頁、教學頁（/fansmask/） ---------- */
+.fm-page{background:var(--paper)}
+.fm-top{border-bottom:1px solid rgba(0,0,0,.08)}
+.fm-top-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;font-size:14px}
+.fm-brand{display:flex;align-items:center;gap:10px;font-weight:500}
+.fm-brand img{border-radius:7px}
+.fm-langs a{text-decoration:underline;text-underline-offset:3px}
+.fm-hero{padding-top:56px}
+.fm-h1{margin:22px 0 18px}
+.fm-h3{margin:44px 0 14px;font:500 22px/1.3 var(--sans);letter-spacing:-.02em}
+.fm-cta{margin-top:28px}
+.fm-facts{display:grid;gap:0;border-top:1px solid rgba(0,0,0,.12)}
+.fm-facts>div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.fm-facts dt{font-weight:500}
+.fm-facts dd{line-height:1.65;color:var(--ink-2)}
+.fm-page .fans-grid{margin-top:32px}
+.fm-reel{margin-top:40px}
+.fm-steps{counter-reset:s;margin-top:28px;display:grid;gap:22px;max-width:46em}
+.fm-steps li{counter-increment:s;list-style:none;padding-left:3em;position:relative}
+.fm-steps li:before{content:counter(s);position:absolute;left:0;top:0;width:2em;height:2em;border-radius:50%;background:var(--fans);color:var(--ink);display:grid;place-items:center;font:500 14px/1 var(--mono)}
+.fm-steps h3{font:500 19px/1.35 var(--sans)}
+.fm-steps p{margin-top:6px;line-height:1.65;color:var(--ink-2)}
+.fm-more{margin-top:24px}.fm-more a{text-decoration:underline;text-underline-offset:3px}
+.fm-faq{margin-top:28px;max-width:52em;border-top:1px solid rgba(0,0,0,.12)}
+.fm-faq details{border-bottom:1px solid rgba(0,0,0,.12);padding:16px 0}
+.fm-faq summary{cursor:pointer;font:500 17px/1.45 var(--sans)}
+.fm-faq p{margin-top:10px;line-height:1.7;color:var(--ink-2)}
+.fm-article section{max-width:46em}
+.fm-article p,.fm-article li{line-height:1.75;color:var(--ink-2)}
+.fm-article ul{margin:10px 0 10px 1.2em;list-style:disc}
+.fm-article a:not(.store){text-decoration:underline;text-underline-offset:3px}
+.fm-crumb{font-size:13px;color:var(--mute)}
+.fm-foot{padding:40px 0;font-size:13px;color:var(--mute);border-top:1px solid rgba(0,0,0,.08)}
+.fm-foot a{text-decoration:underline}
+@media (max-width:640px){.fm-facts>div{grid-template-columns:1fr;gap:4px}}

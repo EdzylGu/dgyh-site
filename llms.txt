@@ -1,0 +1,31 @@
+# 登高一呼有限公司 (Deng Gao Yi Hu Limited)
+
+> 台北的數位產品公司，開發 FansMask、Tewkr 推課與 WOM 三款 App，也承接網站與 App 設計開發。A Taipei company making the apps FansMask, Tewkr and WOM.
+
+## FansMask（影片臉部自動打碼 App / face-blur app for video）
+
+FansMask 是 iPhone 與 iPad 的影片打碼 App：按「自動上碼」就找出影片裡的臉並打上馬賽克，馬賽克會跟著臉移動（自動追蹤馬賽克），輸出前逐格檢查漏打的格數並提醒露出的臉。也能手動加馬賽克並追蹤、用 App 的相機邊拍邊打碼、替照片打碼，並有分割、調速、文字、疊圖、多機位聲音對齊等剪輯工具。打碼規則由一位剪了 10 年片的片師調整，適合需要保護出鏡者隱私的影片創作者。
+
+- 隱私：偵測、追蹤、打碼、剪輯與輸出都在裝置上完成，影片和照片不上傳；打碼不需要連網；不需註冊登入；App 內沒有廣告；不收集廣告識別碼（IDFA）。App 內建 Meta SDK，只用來衡量廣告成效（開啟 App 與 App Store 購買事件），不含影片內容。
+- 裝置：iPhone、iPad，iOS 18 以上。介面：繁體中文、English、日本語、한국어、ไทย。
+- 價格：免費下載；免費版可處理 1 分鐘以內的影片、照片打碼不限次數。完整版不限影片長度：台灣 App Store 月訂閱 NT$150（首月 NT$60）、年訂閱 NT$890、買斷 NT$2,490；其他國家以 App Store 顯示為準。
+- Mac：FansMask for Mac 即將在 Mac App Store 推出，是另外購買的獨立 App，以買斷為主。
+- In English: FansMask blurs faces in videos on iPhone and iPad with a mosaic that follows them, checks every frame for gaps before export, and processes everything on the device — videos are never uploaded. Free for videos up to 1 minute.
+- 日本語：iPhone・iPadで動画の顔に自動で追いかけるモザイクをかけるアプリ。処理はすべて端末内、動画はアップロードしません。
+
+- [FansMask 介紹、價格與常見問題](https://dgyh.tw/fansmask/)
+- [FansMask (English)](https://dgyh.tw/en/fansmask/)
+- [FansMask（日本語）](https://dgyh.tw/ja/fansmask/)
+- [iPhone 影片臉部打碼教學](https://dgyh.tw/fansmask/blur-faces-iphone/)
+- [App Store](https://apps.apple.com/tw/app/fansmask/id6845822093)
+- [隱私權政策 Privacy policy](https://edzylgu.github.io/fansmask/privacy.html)
+
+## 其他產品 Other apps
+
+- [Tewkr 推課](https://tewkr.com)：買線上課、選大學課之前，先看價格走勢與真實評價。
+- [WOM](https://wom.com.tw)：亞洲城市玩樂地圖：酒吧、夜店、咖啡館、書店與活動（18 歲以上）。
+
+## 公司 Company
+
+- [登高一呼首頁](https://dgyh.tw/)
+- 聯絡：studio@tewkr.com（委託）、partner@tewkr.com（合作與媒體）、support@tewkr.com（產品客服）

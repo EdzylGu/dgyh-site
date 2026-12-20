@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { buildFansMask, FM_PATHS } from './fansmask.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://dgyh.tw';
@@ -95,7 +96,7 @@ function jsonLd(lang, d) {
         makesOffer: svc.map(name => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, provider: { '@id': `${SITE}/#org` }, areaServed: 'Worldwide' } })),
         owns: [
           { '@type': 'SoftwareApplication', name: 'Tewkr推課', operatingSystem: 'iOS 15+', applicationCategory: 'EducationalApplication', url: 'https://tewkr.com', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' }, installUrl: 'https://apps.apple.com/tw/app/tewkr%E6%8E%A8%E8%AA%B2/id6845394897' },
-          { '@type': 'SoftwareApplication', name: 'FansMask', operatingSystem: 'iOS 18+', applicationCategory: 'MultimediaApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' }, installUrl: 'https://apps.apple.com/tw/app/fansmask/id6845822093' },
+          { '@type': 'SoftwareApplication', name: 'FansMask', operatingSystem: 'iOS 18+', url: `${SITE}/fansmask/`, applicationCategory: 'MultimediaApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'TWD' }, installUrl: 'https://apps.apple.com/tw/app/fansmask/id6845822093' },
           { '@type': 'SoftwareApplication', name: 'WOM', operatingSystem: 'iOS 15+', applicationCategory: 'TravelApplication', url: 'https://wom.com.tw', offers: { '@type': 'Offer', price: '30', priceCurrency: 'TWD' }, installUrl: 'https://apps.apple.com/tw/app/wom/id6845482024' },
         ],
       },
@@ -152,10 +153,11 @@ function build(lang) {
     .replace('<!--@HEAD-->', head(lang, d))
     .replace('<!--@JSONLD-->', jsonLd(lang, d))
     .replace('@LANGLABEL', escText(d._label))
+    .replaceAll('@FMPAGE', FM_PATHS[lang] || FM_PATHS['zh-Hant'])
     .replace(`hreflang="${lang}" lang="${lang}" data-lang="${lang}">`, `hreflang="${lang}" lang="${lang}" data-lang="${lang}" aria-current="true">`)
     .replace('family=Noto+Serif+TC:wght@500', 'family=Noto+Serif+TC:wght@500' + L.fonts)
     .replace(/(\s(?:src|href))="assets\//g, '$1="/assets/');
-  if (/@HEAD|@JSONLD|@LANGLABEL/.test(html)) throw new Error(`${lang}: placeholder left`);
+  if (/@HEAD|@JSONLD|@LANGLABEL|@FMPAGE/.test(html)) throw new Error(`${lang}: placeholder left`);
   const out = join(ROOT, L.path, 'index.html');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `<!-- 此檔由 tools/build.mjs 產生，請改 src/index.html 或 src/i18n.js -->\n` + html);
@@ -164,12 +166,14 @@ function build(lang) {
 
 for (const lang of Object.keys(LANGS)) console.log('built', build(lang).replace(ROOT, ''));
 
+const fmUrls = buildFansMask(ROOT);
 const urls = Object.values(LANGS).map(v => `${SITE}${v.path}`);
 const links = Object.entries(LANGS).map(([k, v]) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${SITE}${v.path}"/>`)
   .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`).join('\n');
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n${links}\n  </url>`).join('\n')}
+${fmUrls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n${u.alternates ? Object.entries(u.alternates).map(([k, p]) => `    <xhtml:link rel="alternate" hreflang="${k}" href="${SITE}${p}"/>`).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u.alternates['zh-Hant']}"/>`).join('\n') + '\n' : ''}  </url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);

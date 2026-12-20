@@ -23,6 +23,10 @@ node tools/build.mjs
 
 The build fails if any language is missing a key. Every new `data-i18n` key needs a translation in all five languages in `src/i18n.js`.
 
+## FansMask pages (/fansmask/)
+
+`/fansmask/`, `/en/fansmask/`, `/ja/fansmask/` (product page: facts, features, how-to, FAQ, with MobileApplication, HowTo and FAQPage JSON-LD) and `/fansmask/blur-faces-iphone/` (繁中 tutorial) are generated from `tools/fansmask.mjs` by the same `node tools/build.mjs`, which also adds them to the sitemap. Their copy lives in that file, not in `src/`. Only real features and prices: no ratings or download counts. When FansMask's prices or features change, update `tools/fansmask.mjs`, `llms.txt` (hand-written, at the root, for AI crawlers) and the homepage section together.
+
 ## Rules
 
 - Use 「同學」, never 同志/gay/LGBT wording.

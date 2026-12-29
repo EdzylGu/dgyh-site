@@ -206,12 +206,6 @@ if (feats.length) {
   }
 }
 
-/* ---------------- reel (seamless loop) ---------------- */
-const track = $('.reel-track');
-if (track) $$('img', track).forEach(img => {
-  const c = img.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
-});
-
 /* ---------------- FAQ ---------------- */
 $$('.qa').forEach(qa => {
   const q = $('.q', qa);

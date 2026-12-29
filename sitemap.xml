@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dgyh.tw/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dgyh.tw/zh-hans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/zh-hans/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dgyh.tw/zh-hans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/"/>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dgyh.tw/zh-hans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/"/>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/ja/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dgyh.tw/zh-hans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/"/>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/ko/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dgyh.tw/zh-hans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/"/>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/th/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://dgyh.tw/zh-hans/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/"/>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/fansmask/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/fansmask/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/fansmask/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://dgyh.tw/ja/fansmask/"/>
@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/en/fansmask/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/fansmask/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/fansmask/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://dgyh.tw/ja/fansmask/"/>
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://dgyh.tw/ja/fansmask/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://dgyh.tw/fansmask/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dgyh.tw/en/fansmask/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://dgyh.tw/ja/fansmask/"/>
@@ -92,6 +92,6 @@
   </url>
   <url>
     <loc>https://dgyh.tw/fansmask/blur-faces-iphone/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

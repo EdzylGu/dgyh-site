@@ -9,6 +9,13 @@ import { dirname, join } from 'node:path';
 
 const SITE = 'https://dgyh.tw';
 const STORE = 'https://apps.apple.com/tw/app/fansmask/id6845822093';
+/* FansMask 的社群帳號（頁面底部、頁尾、JSON-LD sameAs、llms.txt） */
+const SOCIAL = [
+  ['Instagram', 'https://www.instagram.com/fansmaskapp/', '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>'],
+  ['X', 'https://x.com/fansmaskapp/', '<path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+  ['Facebook', 'https://www.facebook.com/profile.php?id=61597625788123', '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 20v-7h2.3l.4-2.6h-2.7V8.8c0-.8.3-1.3 1.4-1.3h1.4V5.2c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v1.9H8.4V13h2.3v7" fill="currentColor"/>'],
+];
+const socialLinks = cls => `<ul class="${cls}">${SOCIAL.map(([n, u, svg]) => `<li><a href="${u}" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg><span>${n}</span></a></li>`).join('')}</ul>`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* 各語言產品頁的網址；hreflang 只列有這一頁的語言 */
@@ -22,6 +29,24 @@ const FONTS = { 'zh-Hant': '', en: '', ja: '&family=Noto+Sans+JP:wght@400;500;70
 /* ---------------- 文案 ---------------- */
 const T = {
   'zh-Hant': {
+    shotAlt: ['按一下，臉自動打碼', '多機拍攝，聲音自動對齊', '影片絕不上傳', '小地方也對得準', '多種格式，隨你輸出', '五種語言，隨時切換'],
+    reelHint: '左右滑動看更多畫面，點圖片可以放大。',
+    useTitle: '適合誰用',
+    useLead: '只要影片裡有不想公開的臉，就用得到。',
+    uses: [
+      ['Vlog 與街頭拍攝', '在街上、店裡、捷運上拍片，難免拍到路人。上傳前把不相干的臉蓋好，不把別人的臉公開出去。'],
+      ['健身房、滑板場、聚會', '拍自己訓練、練招或和朋友出去玩，背景常常有別人。按一下，旁邊的人自動打碼；不需要打的那一個，拖到垃圾桶就好。'],
+      ['同學、孩子與校園活動', '畢業典禮、社團成果、運動會，畫面裡都是同學和小朋友。分享到社群前，先把沒同意露臉的人遮好。'],
+      ['採訪、紀錄與教學影片', '受訪者要匿名、示範畫面裡有客人或學生，用追蹤馬賽克一路蓋好，輸出前再逐格檢查。'],
+      ['接案與商業交片', '交給客戶的片子要去識別化時，素材不用上傳到別人的伺服器，留在自己手機上處理。'],
+    ],
+    storyTitle: '為什麼做 FansMask',
+    story: [
+      '剪過片的人都知道，打碼是最花時間的一步：一格一格對位置，臉一動就要重調。FansMask 把這件事交給手機：自動找臉、讓馬賽克跟著走，你只要檢查和補漏。',
+      '打碼規則由一位剪了 10 年片的片師調整，目標是替你省下約八成的打碼時間。我們也堅持影片全程留在你的手機裡：不上傳、不用註冊，App 裡沒有廣告。',
+    ],
+    socialTitle: '追蹤 FansMask',
+    socialLead: '新功能、使用技巧與更新消息，都會發在這裡。',
     title: 'FansMask｜iPhone 影片臉部自動打碼、自動追蹤馬賽克 App',
     desc: 'FansMask 是 iPhone／iPad 的影片打碼 App：按一下自動找出影片裡的臉，馬賽克跟著臉移動，輸出前逐格檢查漏打。全程在手機上處理、影片不上傳。免費版可處理 1 分鐘以內的影片。',
     h1: 'FansMask：影片裡的臉，<br>按一下自動打碼。',
@@ -74,6 +99,24 @@ const T = {
   },
 
   en: {
+    shotAlt: ['Tap once to blur faces', 'Multi-camera, synced by sound', 'Videos are never uploaded', 'Precise on small spots', 'Export in the format you need', 'Five languages'],
+    reelHint: 'Swipe for more screens, tap one to enlarge.',
+    useTitle: 'Who it is for',
+    useLead: 'Anyone with a face in a video that should not be shown.',
+    uses: [
+      ['Vlogs and street filming', 'Film on the street, in a shop or on the train and strangers end up in the shot. Cover the faces that are not part of your story before you post.'],
+      ['Gyms, skateparks and parties', 'Film your training, your tricks or a night out and other people are in the background. One tap masks everyone; drag the one you want to show to the bin.'],
+      ['Classmates, kids and school events', 'Graduations, club shows and sports days are full of classmates and children. Cover anyone who has not agreed to appear before you share.'],
+      ['Interviews, documentaries and tutorials', 'Keep an interviewee anonymous, or hide customers and students in a demo, with a mosaic that follows them, then check every frame before export.'],
+      ['Client work', 'When footage for a client must be anonymised, it never goes to someone else\'s server: it stays on your phone.'],
+    ],
+    storyTitle: 'Why we made FansMask',
+    story: [
+      'Anyone who edits video knows masking is the slowest part: placing a blur frame by frame and redoing it whenever a face moves. FansMask hands that to the phone. It finds the faces and keeps the mosaic on them; you check and fill the gaps.',
+      'The masking rules were tuned by an editor with 10 years of experience, with the aim of saving you about 80% of that time. And your videos stay on your phone the whole way: no uploads, no sign-up, no ads in the app.',
+    ],
+    socialTitle: 'Follow FansMask',
+    socialLead: 'New features, tips and updates are posted here.',
     title: 'FansMask — Blur Faces in Videos on iPhone, Auto-Tracking Mosaic',
     desc: 'FansMask is a face-blur app for iPhone and iPad: one tap finds the faces in your video, the mosaic follows them, and every frame is checked for gaps before export. Everything runs on your device — videos are never uploaded. Free for videos up to 1 minute.',
     h1: 'FansMask: one tap<br>blurs every face in your video.',
@@ -125,6 +168,24 @@ const T = {
   },
 
   ja: {
+    shotAlt: ['タップひとつで顔にモザイク', '複数カメラを音で同期', '動画はアップロードしない', '細かい所も正確に', '好きな形式で書き出し', '5つの言語'],
+    reelHint: 'スワイプでほかの画面も見られます。タップで拡大。',
+    useTitle: 'こんな方に',
+    useLead: '動画に、公開したくない顔が映っているなら。',
+    uses: [
+      ['Vlog・街なかでの撮影', '街や店、電車の中で撮ると、知らない人が映り込みます。投稿の前に関係のない顔を隠せます。'],
+      ['ジム・スケートパーク・パーティー', 'トレーニングや練習、友だちとのお出かけを撮ると、背景にほかの人が。タップひとつで全員にモザイク、見せたい人のモザイクはゴミ箱へドラッグするだけ。'],
+      ['クラスメイト・子ども・学校行事', '卒業式や部活の発表、運動会は、クラスメイトや子どもでいっぱい。共有する前に、映ることに同意していない人を隠せます。'],
+      ['インタビュー・記録・解説動画', '取材相手を匿名にしたり、お客さんや生徒を隠したり。追いかけるモザイクでかけて、書き出し前に1コマずつチェックします。'],
+      ['仕事の納品', 'クライアント向けの動画を匿名化する時も、素材を他人のサーバーに上げずに、自分のスマホの中で処理できます。'],
+    ],
+    storyTitle: 'FansMaskをつくった理由',
+    story: [
+      '動画を編集する人なら、モザイクがいちばん時間のかかる作業だと知っています。1コマずつ位置を合わせ、顔が動くたびにやり直し。FansMaskはそれをスマホに任せます。顔を見つけ、モザイクが追いかけ、あなたは確認して補うだけ。',
+      'モザイクのルールは映像編集歴10年の編集者が調整し、その時間の約8割を減らすことを目指しています。動画はずっとあなたのスマホの中。アップロードなし、登録なし、アプリ内広告なし。',
+    ],
+    socialTitle: 'FansMaskをフォロー',
+    socialLead: '新機能、使い方のコツ、アップデート情報を発信しています。',
     title: 'FansMask｜iPhoneで動画の顔に自動モザイク・顔を追いかけるぼかしアプリ',
     desc: 'FansMaskはiPhone・iPad用の動画モザイクアプリ。タップひとつで動画の顔を見つけ、モザイクが顔を追いかけ、書き出し前に抜けたフレームをチェックします。処理はすべて端末の中、動画はアップロードされません。1分以内の動画は無料。',
     h1: 'FansMask：動画の顔に、<br>タップひとつで自動モザイク。',
@@ -247,7 +308,7 @@ function topbar(lang, t, langLinks) {
 
 function footer(lang, t) {
   const pp = lang === 'zh-Hant' ? 'https://edzylgu.github.io/fansmask/privacy.html' : 'https://edzylgu.github.io/fansmask/privacy.html#en';
-  return `<footer class="fm-foot"><div class="wrap"><p><a href="${pp}">${esc(t.privacy)}</a> · ${esc(t.support)} · © 2026 <a href="${HOME[lang]}">登高一呼有限公司</a></p></div></footer>`;
+  return `<footer class="fm-foot"><div class="wrap">${socialLinks('fm-social-mini')}<p><a href="${pp}">${esc(t.privacy)}</a> · ${esc(t.support)} · © 2026 <a href="${HOME[lang]}">登高一呼有限公司</a></p></div></footer>`;
 }
 
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: '登高一呼有限公司', alternateName: 'DENG GAO YI HU LIMITED', url: `${SITE}/` };
@@ -272,6 +333,7 @@ function productLd(lang, t) {
         screenshot: [0, 1, 2, 3, 4, 5].map(i => `${SITE}/assets/apps/fansmask-${i}.webp`),
         inLanguage: ['zh-Hant', 'en', 'ja', 'ko', 'th'],
         featureList: t.feats.map(f => f[0]),
+        sameAs: SOCIAL.map(x => x[1]),
         offers, publisher: ORG, author: ORG,
       },
       {
@@ -293,7 +355,7 @@ function productLd(lang, t) {
 
 function productPage(lang) {
   const t = T[lang];
-  const shots = [0, 1, 2, 3, 4, 5].map(i => `<img src="/assets/apps/fansmask-${i}.webp" alt="FansMask screenshot ${i + 1}" loading="lazy" width="600" height="1304">`).join('');
+  const shots = t.shotAlt.map((a, i) => `<img src="/assets/apps/fansmask-${i}.webp" alt="FansMask：${esc(a)}" loading="lazy" width="600" height="1304">`).join('');
   const body = `${topbar(lang, t, FM_PATHS)}
 <main id="main">
 <section class="sec fm-hero">
@@ -312,12 +374,26 @@ function productPage(lang) {
   <div class="fans-grid">${t.feats.map(([h, p], i) => `<div class="fcard"><span class="fcard-n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
  </div>
  <div class="reel fm-reel" aria-label="FansMask screenshots"><div class="reel-track">${shots}</div></div>
+ <div class="wrap"><p class="reel-hint">${esc(t.reelHint)}</p></div>
+</section>
+<section class="sec" id="uses">
+ <div class="wrap">
+  <h2 class="h2">${esc(t.useTitle)}</h2>
+  <p class="sec-lead">${esc(t.useLead)}</p>
+  <div class="fm-uses">${t.uses.map(([h, p]) => `<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+ </div>
 </section>
 <section class="sec">
  <div class="wrap">
   <h2 class="h2">${esc(t.howTitle)}</h2>
   <ol class="fm-steps">${t.steps.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
   ${t.howMore ? `<p class="fm-more"><a href="${HOWTO_PATH}">${esc(t.howMore)} →</a></p>` : ''}
+ </div>
+</section>
+<section class="sec fm-story">
+ <div class="wrap">
+  <h2 class="h2">${esc(t.storyTitle)}</h2>
+  ${t.story.map(p => `<p>${esc(p)}</p>`).join('')}
  </div>
 </section>
 <section class="sec" id="faq">
@@ -327,8 +403,16 @@ function productPage(lang) {
   <div class="fm-cta">${storeBtn(t.store)}</div>
  </div>
 </section>
+<section class="sec fm-follow" id="follow">
+ <div class="wrap">
+  <h2 class="h2">${esc(t.socialTitle)}</h2>
+  <p class="sec-lead">${esc(t.socialLead)}</p>
+  ${socialLinks('fm-social')}
+ </div>
+</section>
 </main>
-${footer(lang, t)}`;
+${footer(lang, t)}
+<script src="/assets/gallery.js" defer></script>`;
   return shell({ lang, path: FM_PATHS[lang], title: t.title, desc: t.desc, alternates: FM_PATHS, body, ld: productLd(lang, t) });
 }
 
